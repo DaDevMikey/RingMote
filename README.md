@@ -6,7 +6,7 @@ RingMote turns Samsung Galaxy Ring gestures into phone, media, presentation, or 
 
 RingMote uses its own Android package. If you have an earlier development build, stop its listening session before starting RingMote. Select your already bonded ring during RingMote setup.
 
-1. Pair the ring in Galaxy Wearable, open RingMote, allow Bluetooth access, and select the bonded ring.
+1. Pair the ring in Galaxy Wearable, open RingMote, allow Bluetooth access, and select the bonded ring to open Home. Use **Set up later** to open Home and choose a ring when it is available.
 2. Select an action mode on Home. In Settings, map **One double-pinch** and **Two double-pinches**, then turn on gesture listening.
 3. Touch your thumb and finger together twice for one double-pinch. For the second action, do two distinct double-pinches, with a release between them, within the pairing window. Use **Training** to see how many gestures the ring reported and the measured gap.
 4. Stop listening from Home, its notification, or the RingMote Quick Settings tile. On Android 13 and later, **Settings → Quick Settings → Add Quick Settings tile** opens Android’s pinning prompt.
@@ -41,7 +41,7 @@ Use JDK 17, Android SDK Platform 35, and Android SDK Build-Tools 34.0.0. Set `AN
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Android 8.0 is the minimum app version. To prepare a release build, run `./gradlew :app:assembleRelease` and sign the resulting APK with your release keystore.
+Android 8.0 is the minimum app version. The public source and release use the original vector artwork. A local debug build may use private artwork overrides under `app/src/debug/res`. Those specific overrides are ignored by Git. To prepare a release build, run `./gradlew :app:assembleRelease` and sign the resulting APK with your release keystore.
 
 ## Credits and license
 
