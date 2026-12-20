@@ -1,7 +1,8 @@
 <resources>
     <string name="app_name">RingMote</string>
     <string name="launch_tagline">Your Galaxy ring, Your way</string>
-    <color name="ic_ring_launcher_background">#1764E4</color>
+    <color name="ic_ring_launcher_background">#233245</color>
+    <item type="drawable" name="galaxy_ring_hero">@drawable/ic_ring_launcher_foreground</item>
     <color name="ring_launch_background">#010102</color>
     <style name="Theme.RingMote" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">#010102</item>
