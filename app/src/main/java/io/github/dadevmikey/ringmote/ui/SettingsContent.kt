@@ -39,19 +39,6 @@ internal fun SettingsContent(
         Text("The first double-pinch waits ${maxOf(settings.debounceMs, settings.doubleWindowMs)} ms for a possible second double-pinch.")
     }
     BaseCard {
-        Text("Phone Controls", style = MaterialTheme.typography.titleLarge)
-        SettingChoice(PinchAction.SINGLE.gestureLabel, settings.phoneSingle, PhoneAction.entries, enabled, { it.label }) { action ->
-            update { it.copy(phoneSingle = action) }
-        }
-        SettingChoice(PinchAction.DOUBLE.gestureLabel, settings.phoneDouble, PhoneAction.entries, enabled, { it.label }) { action ->
-            update { it.copy(phoneDouble = action) }
-        }
-        SettingChoice("Timer duration", settings.phoneTimerMinutes, phoneTimerOptions, enabled, { "$it min" }) { minutes ->
-            update { it.copy(phoneTimerMinutes = minutes) }
-        }
-        Text("Repeat the timer gesture to cancel it. The timer runs during a listening session.")
-    }
-    BaseCard {
         Text("Media Control", style = MaterialTheme.typography.titleLarge)
         SettingChoice(PinchAction.SINGLE.gestureLabel, settings.mediaSingle, MediaKey.entries, enabled, { it.label }) { key ->
             update { it.copy(mediaSingle = key) }
