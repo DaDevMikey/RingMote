@@ -10,3 +10,7 @@ local.properties
 *.keystore
 signing.properties
 keystore.properties
+
+/app/src/debug/res/drawable-nodpi/galaxy_ring_hero_local.png
+/app/src/debug/res/values/local_ring_art.xml
+/app/src/debug/res/mipmap-anydpi-v26/ic_launcher.xml
