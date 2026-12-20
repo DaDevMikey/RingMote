@@ -6,8 +6,8 @@ RingMote turns Samsung Galaxy Ring gestures into phone, media, presentation, or 
 
 RingMote uses its own Android package. If you have an earlier development build, stop its listening session before starting RingMote. Select your already bonded ring during RingMote setup.
 
-1. Pair the ring in Galaxy Wearable, open RingMote, allow Bluetooth access, and select the bonded ring to open Home. Use **Set up later** to open Home and choose a ring when it is available.
-2. Select an action mode on Home. In Settings, map **One double-pinch** and **Two double-pinches**, then turn on gesture listening.
+1. Pair the ring in Galaxy Wearable, open RingMote, allow Bluetooth access, and select the bonded ring to open Home. To choose a ring later, open **Settings → Galaxy Ring → Choose ring**.
+2. Select an action mode on Home. Map **One double-pinch** and **Two double-pinches** on Home for Phone Controls, or in Settings for the other modes. Turn on gesture listening from Home.
 3. Touch your thumb and finger together twice for one double-pinch. For the second action, do two distinct double-pinches, with a release between them, within the pairing window. Use **Training** to see how many gestures the ring reported and the measured gap.
 4. Stop listening from Home, its notification, or the RingMote Quick Settings tile. On Android 13 and later, **Settings → Quick Settings → Add Quick Settings tile** opens Android’s pinning prompt.
 
@@ -20,7 +20,7 @@ RingMote uses its own Android package. If you have an earlier development build,
 | Presentation Clicker | Send Right Arrow, Left Arrow, or Spacebar through the phone’s Bluetooth keyboard profile. |
 | Webhook / Custom | POST to a URL for either gesture or send a targeted Android broadcast. |
 
-Select **Phone Controls** on Home to use the new phone actions. The default mapping is flashlight for one double-pinch and find-my-phone for two. Set the timer length in Settings. Repeat the timer gesture to cancel it and repeat the find-my-phone gesture to silence it. Alerts use the phone’s alarm audio settings. The timer, alert, and any flashlight enabled by RingMote end when the listening session ends. Android may defer timer wakeups in deep idle.
+Select **Phone Controls** on Home to configure the two gesture actions and the timer duration. The default mapping is flashlight for one double-pinch and find-my-phone for two. Repeat the timer gesture to cancel it and repeat the find-my-phone gesture to silence it. Alerts use the phone’s alarm audio settings. The timer, alert, and any flashlight enabled by RingMote end when the listening session ends. Android may defer timer wakeups in deep idle.
 
 Presentation mode needs Android 9+ and a phone with Bluetooth HID Device support. Use **Pair a computer**, then select the phone from the computer’s Bluetooth settings.
 
