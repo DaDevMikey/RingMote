@@ -1,0 +1,8 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <background android:drawable="@color/ic_ring_launcher_background" />
+    <foreground android:drawable="@drawable/ic_ring_launcher_foreground" />
+    <monochrome tools:targetApi="33">
+        <inset android:drawable="@drawable/ic_ring" android:inset="23%" />
+    </monochrome>
+</adaptive-icon>

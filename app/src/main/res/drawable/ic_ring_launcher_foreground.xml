@@ -1,0 +1,24 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:name="ring_motion" android:pivotX="54" android:pivotY="54">
+        <group android:pivotX="54" android:pivotY="54" android:rotation="-28">
+            <path
+                android:fillColor="#FF83B5FA"
+                android:fillType="evenOdd"
+                android:pathData="M25,52 C25,42 38,35 54,35 C70,35 83,42 83,52 V59 C83,69 70,76 54,76 C38,76 25,69 25,59 Z M33,53 C33,59 42,64 54,64 C66,64 75,59 75,53 C75,47 66,42 54,42 C42,42 33,47 33,53 Z" />
+            <path
+                android:fillType="evenOdd"
+                android:pathData="M25,52 C25,42 38,34 54,34 C70,34 83,42 83,52 C83,62 70,70 54,70 C38,70 25,62 25,52 Z M34,52 C34,58 43,62 54,62 C65,62 74,58 74,52 C74,46 65,42 54,42 C43,42 34,46 34,52 Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:startX="44" android:startY="34"
+                        android:endX="72" android:endY="70"
+                        android:startColor="#FFFFFFFF" android:endColor="#FFD5E9FF" />
+                </aapt:attr>
+            </path>
+            <path android:fillColor="#FF669AE5"
+                android:pathData="M45,62.9a1.45,1.45 0,1 0,2.9 0a1.45,1.45 0,1 0,-2.9 0 M52.55,64.1a1.45,1.45 0,1 0,2.9 0a1.45,1.45 0,1 0,-2.9 0 M60.1,62.9a1.45,1.45 0,1 0,2.9 0a1.45,1.45 0,1 0,-2.9 0" />
+        </group>
+    </group>
+</vector>

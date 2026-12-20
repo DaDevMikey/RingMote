@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.RingMote.Starting" parent="Theme.RingMote">
+        <item name="android:windowSplashScreenBackground">@color/ring_launch_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_ring_splash_animated</item>
+        <item name="android:windowSplashScreenAnimationDuration">350</item>
+    </style>
+</resources>
