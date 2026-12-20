@@ -7,6 +7,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
 import io.github.dadevmikey.ringmote.actions.WebhookActionHandler
 import io.github.dadevmikey.ringmote.ble.PinchAction
 import io.github.dadevmikey.ringmote.data.*
