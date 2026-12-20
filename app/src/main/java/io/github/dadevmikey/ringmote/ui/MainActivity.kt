@@ -25,10 +25,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -40,7 +37,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -258,7 +254,7 @@ private fun RingMoteScreen(
             AssistCard(it) { TextButton(onClick = { model.showMessage(null) }) { Text("Dismiss") } }
         }
         if (onboarding) {
-            LinearProgressIndicator(progress = { (step + 1) / 3f }, modifier = Modifier.fillMaxWidth())
+            LinearProgressIndicator(progress = { (step + 1).coerceAtMost(2) / 2f }, modifier = Modifier.fillMaxWidth())
             when (step) {
                 0 -> BaseCard {
                     Text("Allow device access", style = MaterialTheme.typography.titleLarge)
@@ -281,16 +277,16 @@ private fun RingMoteScreen(
                         }
                     }
                     Button(onClick = { step = 1 }, enabled = permissions) { Text("Continue") }
+                    TextButton(onClick = { model.finishSetup() }) { Text("Set up later") }
                 }
-                1 -> {
+                else -> {
                     RingPicker(settings, discovery, onScan = { requestBluetooth(scan = true) },
-                        onSelected = { device -> model.update { it.copy(ring = device) } })
-                    Button(onClick = { step = 2 }, enabled = settings.ring != null) { Text("Continue") }
-                }
-                else -> BaseCard {
-                    Text("Set a battery-safe session", style = MaterialTheme.typography.titleLarge)
-                    Text("Listening ends after eight hours by default. Change the limit in Settings or stop at any time from the dashboard, notification, or Quick Settings tile.")
-                    Button(onClick = { model.update { it.copy(onboarded = true) } }) { Text("Open dashboard") }
+                        onSelected = { device -> model.finishSetup(device) })
+                    if (settings.ring != null) {
+                        Button(onClick = { model.finishSetup() }) { Text("Continue with selected ring") }
+                    } else {
+                        TextButton(onClick = { model.finishSetup() }) { Text("Set up later") }
+                    }
                 }
             }
             return@RingScreenLayout
@@ -495,24 +491,7 @@ private fun Dashboard(
         }
         TextButton(onClick = onRing, enabled = !session.active) { Text("Choose ring") }
     }
-    Text("Action mode", style = MaterialTheme.typography.titleMedium)
-    Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Mode.entries.forEach { mode ->
-            val selected = settings.mode == mode
-            Surface(
-                shape = RoundedCornerShape(20.dp),
-                color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainer
-            ) {
-                Row(Modifier.fillMaxWidth().selectable(selected, enabled = !session.active, role = Role.RadioButton) {
-                    onMode(mode)
-                }.padding(horizontal = 16.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
-                    RadioButton(selected = selected, onClick = null, enabled = !session.active)
-                    Spacer(Modifier.width(10.dp))
-                    Text(mode.label)
-                }
-            }
-        }
-    }
+    SettingChoice("Action mode", settings.mode, Mode.entries, !session.active, { it.label }, onMode)
     if (settings.mode == Mode.PHONE) BaseCard {
         Text("Phone controls", style = MaterialTheme.typography.titleMedium)
         Text("One double-pinch · ${settings.phoneSingle.label}")
