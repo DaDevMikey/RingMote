@@ -341,6 +341,13 @@ private fun RingMoteScreen(
                             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/DaDevMikey/RingMote")))
                         }.onFailure { model.showMessage("Could not open the RingMote repository.") }
                     }) { Text("Source and credits") }
+                    TextButton(onClick = {
+                        runCatching {
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(
+                                "https://github.com/DaDevMikey/RingMote/blob/main/PRIVACY.md"
+                            )))
+                        }.onFailure { model.showMessage("Could not open the privacy policy.") }
+                    }) { Text("Privacy policy") }
                 }
             }
             "Ring" -> RingPicker(settings, discovery, onScan = { requestBluetooth(scan = true) },
