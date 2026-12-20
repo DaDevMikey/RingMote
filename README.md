@@ -32,6 +32,12 @@ Home shows the battery percentage reported by the selected ring during a connect
 
 RingMote stores its preferences locally. It sends HTTP requests and Android broadcasts only when a configured gesture triggers them. Legacy Android versions require location permission for BLE discovery.
 
+Read the [privacy policy](PRIVACY.md) before enabling a webhook. The Play Console Data Safety form should describe the optional, user-configured webhook transfer and the Bluetooth device data used to connect to the ring.
+
+## Google Play release notes
+
+The Play build targets Android 16 (API 36), uses an Android App Bundle, and declares \`connectedDevice\` for the user-started foreground listening session. In Play Console, complete the foreground service declaration with a short video showing ring selection, starting listening, a gesture action, and stopping the session. Explain that the service keeps the Bluetooth connection to the selected wearable alive and can be stopped from the app or its notification.
+
 ## Build
 
 Use JDK 17, Android SDK Platform 35, and Android SDK Build-Tools 34.0.0. Set `ANDROID_HOME` or open the project in Android Studio.
