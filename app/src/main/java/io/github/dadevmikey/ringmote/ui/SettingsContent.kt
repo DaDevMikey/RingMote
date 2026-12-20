@@ -121,26 +121,31 @@ internal fun <T> SettingChoice(
     onSelect: (T) -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }
-    ExposedDropdownMenuBox(
-        expanded = expanded && enabled,
-        onExpandedChange = { expanded = enabled && it },
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        OutlinedTextField(
-            value = display(selected),
-            onValueChange = {},
-            readOnly = true,
-            enabled = enabled,
-            label = { Text(label) },
-            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded && enabled) },
-            modifier = Modifier.fillMaxWidth().menuAnchor(MenuAnchorType.PrimaryNotEditable, enabled)
-        )
-        ExposedDropdownMenu(expanded = expanded && enabled, onDismissRequest = { expanded = false }) {
-            options.forEach { option ->
-                DropdownMenuItem(text = { Text(display(option)) }, onClick = {
-                    expanded = false
-                    onSelect(option)
-                })
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(label, style = MaterialTheme.typography.labelLarge)
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val menuWidth = maxWidth
+            OutlinedButton(
+                onClick = { expanded = true },
+                enabled = enabled,
+                shape = MaterialTheme.shapes.medium,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(display(selected), Modifier.weight(1f))
+                Spacer(Modifier.width(8.dp))
+                ExposedDropdownMenuDefaults.TrailingIcon(expanded && enabled)
+            }
+            DropdownMenu(
+                expanded = expanded && enabled,
+                onDismissRequest = { expanded = false },
+                modifier = Modifier.width(menuWidth)
+            ) {
+                options.forEach { option ->
+                    DropdownMenuItem(text = { Text(display(option)) }, onClick = {
+                        expanded = false
+                        onSelect(option)
+                    })
+                }
             }
         }
     }
