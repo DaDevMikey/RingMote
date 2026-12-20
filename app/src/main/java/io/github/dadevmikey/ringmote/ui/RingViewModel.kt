@@ -44,6 +44,12 @@ class RingViewModel(private val app: Application) : AndroidViewModel(app) {
         if (!session.value.active) store.update(transform)
     }
 
+    fun finishSetup(ring: RingDevice? = null) {
+        stopScan()
+        mutableMessage.value = null
+        store.update { it.copy(ring = ring ?: it.ring, onboarded = true) }
+    }
+
     fun scan() {
         if (scanJob?.isActive == true || session.value.active) return
         scanJob = viewModelScope.launch {
