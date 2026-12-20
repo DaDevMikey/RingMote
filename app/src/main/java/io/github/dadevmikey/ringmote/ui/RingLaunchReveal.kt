@@ -83,7 +83,7 @@ internal fun RingLaunchReveal(onFinished: () -> Unit) {
 @Composable
 internal fun GalaxyRingRender(modifier: Modifier = Modifier, height: Dp) {
     Image(
-        painterResource(R.drawable.ic_ring_launcher_foreground),
+        painterResource(R.drawable.galaxy_ring_hero),
         contentDescription = null,
         modifier = modifier.height(height),
         contentScale = ContentScale.Crop
