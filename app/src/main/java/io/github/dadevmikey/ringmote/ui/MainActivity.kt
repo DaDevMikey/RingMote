@@ -229,7 +229,11 @@ private fun RingMoteScreen(
         onDispose { if (added) window?.clearFlags(flag) }
     }
     BackHandler(enabled = page != "Home" || (!settings.onboarded && step > 0)) {
-        if (!settings.onboarded && step > 0) step-- else navigate("Home")
+        when {
+            !settings.onboarded && step > 0 -> step--
+            page == "Ring" -> navigate("Settings")
+            else -> navigate("Home")
+        }
     }
 
     val onboarding = !settings.onboarded
@@ -241,7 +245,8 @@ private fun RingMoteScreen(
         else -> "Settings"
     }
     val scroll = key(page, onboarding) { rememberScrollState() }
-    RingScreenLayout(scroll, page, navigationEnabled = !onboarding, onSelect = ::navigate) {
+    RingScreenLayout(scroll, if (page == "Ring") "Settings" else page,
+        navigationEnabled = !onboarding, onSelect = ::navigate) {
         if (onboarding || page != "Home") {
             Box(
                 Modifier.fillMaxWidth().padding(top = 30.dp, bottom = 16.dp),
@@ -297,13 +302,20 @@ private fun RingMoteScreen(
                 session = session,
                 pairingWindowMs = settings.doubleWindowMs,
                 onStart = {
-                    if (settings.ring == null) navigate("Ring")
+                    if (settings.ring == null) navigate("Settings")
                     else requestBluetooth(start = true, training = true)
                 },
                 onStop = { model.setListening(false) },
                 onAttempt = model::startPractice
             )
             "Settings" -> {
+                BaseCard {
+                    Text("Galaxy Ring", style = MaterialTheme.typography.titleLarge)
+                    Text(settings.ring?.name ?: "No ring selected")
+                    OutlinedButton(onClick = { navigate("Ring") }, enabled = !session.active) {
+                        Text("Choose ring")
+                    }
+                }
                 QuickSettingsCard()
                 if (!permissions || !notificationAllowed) BaseCard {
                     Text("App permissions", style = MaterialTheme.typography.titleLarge)
@@ -334,18 +346,18 @@ private fun RingMoteScreen(
             "Ring" -> RingPicker(settings, discovery, onScan = { requestBluetooth(scan = true) },
                 onSelected = { device ->
                     model.update { it.copy(ring = device) }
-                    page = "Home"
+                    navigate("Settings")
                 })
             else -> {
                 Dashboard(
                     settings, session, now, discovery.scanning,
                     onToggle = { enabled ->
                         if (enabled) {
-                            if (settings.ring == null) page = "Ring" else requestBluetooth(start = true)
+                            if (settings.ring == null) navigate("Settings") else requestBluetooth(start = true)
                         } else model.setListening(false)
                     },
-                    onRing = { page = "Ring" },
-                    onMode = { mode -> model.update { it.copy(mode = mode) } }
+                    onMode = { mode -> model.update { it.copy(mode = mode) } },
+                    update = model::update
                 )
                 if (settings.mode == Mode.PRESENTER && session.practice == null) {
                     PresenterCard(
@@ -420,8 +432,8 @@ private fun Dashboard(
     now: Long,
     scanning: Boolean,
     onToggle: (Boolean) -> Unit,
-    onRing: () -> Unit,
-    onMode: (Mode) -> Unit
+    onMode: (Mode) -> Unit,
+    update: ((RingSettings) -> RingSettings) -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
     val isConnected = session.connection == Connection.CONNECTED
@@ -489,13 +501,18 @@ private fun Dashboard(
                 enabled = session.connection != Connection.STOPPING
             )
         }
-        TextButton(onClick = onRing, enabled = !session.active) { Text("Choose ring") }
     }
     SettingChoice("Action mode", settings.mode, Mode.entries, !session.active, { it.label }, onMode)
     if (settings.mode == Mode.PHONE) BaseCard {
-        Text("Phone controls", style = MaterialTheme.typography.titleMedium)
-        Text("One double-pinch · ${settings.phoneSingle.label}")
-        Text("Two double-pinches · ${settings.phoneDouble.label}")
+        Text("Phone Controls", style = MaterialTheme.typography.titleLarge)
+        if (session.active) Text("Stop listening to change phone controls.")
+        SettingChoice(PinchAction.SINGLE.gestureLabel, settings.phoneSingle, PhoneAction.entries,
+            !session.active, { it.label }) { action -> update { it.copy(phoneSingle = action) } }
+        SettingChoice(PinchAction.DOUBLE.gestureLabel, settings.phoneDouble, PhoneAction.entries,
+            !session.active, { it.label }) { action -> update { it.copy(phoneDouble = action) } }
+        SettingChoice("Timer duration", settings.phoneTimerMinutes, phoneTimerOptions,
+            !session.active, { "$it min" }) { minutes -> update { it.copy(phoneTimerMinutes = minutes) } }
+        Text("Repeat the timer gesture to cancel it. The timer runs during a listening session.")
         session.phone?.let { status ->
             status.torchOn?.let { Text(if (it) "Flashlight on" else "Flashlight off") }
             status.timerDeadline?.let { deadline ->
